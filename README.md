@@ -1,60 +1,60 @@
-# RAG Chatbot v1 - Assistant ERP Transport & Logistique
+# ERP RAG Assistant (Local)
 
-Un chatbot RAG (Retrieval-Augmented Generation) local pour assister les utilisateurs avec un guide d'utilisation ERP.
+A fully local Retrieval-Augmented Generation (RAG) assistant built in Python to query ERP documentation without sending data to external services.
 
-## Structure du projet
+The project focuses on **practical, offline RAG pipelines** using local LLMs and embeddings, with an emphasis on clarity, reliability, and real-world usage rather than experimental complexity.
 
-```
-rag_chatbot_v1/
+---
+
+## Overview
+
+This assistant allows users to ask natural language questions about ERP guides (Transport & Logistics) and receive contextual answers grounded in internal documentation.
+
+All components run **locally**:
+- Document ingestion
+- Text chunking
+- Semantic retrieval
+- LLM-based answer generation
+
+---
+
+## Architecture
+
+erp-rag-assistant/
 │
-├─ main.py              # Application principale
-├─ rag/                 # Module RAG
-│   ├─ loader.py        # Chargement PDF
-│   ├─ chunker.py       # Découpage du texte
-│   ├─ embeddings.py    # Vectorisation TF-IDF
-│   ├─ retriever.py     # Recherche sémantique
-│   └─ formatter.py     # Formatage et génération hybride
-├─ requirements.txt     # Dépendances Python
-└─ README.md           # Documentation
-```
+├─ main.py # Application entry point
+├─ rag/
+│ ├─ loader.py # PDF loading & text extraction
+│ ├─ chunker.py # Text chunking
+│ ├─ embeddings.py # Local embeddings (LLaMA via Ollama)
+│ ├─ retriever.py # Semantic retrieval
+│ ├─ response_generator.py# LLM-based answer generation
+│ └─ utils.py # Shared utilities
+├─ tools/ # Supporting scripts
+├─ requirements.txt
+└─ README.md
+
+yaml
+Copy code
+
+---
+
+## Key Features
+
+- **Fully local RAG** – no cloud APIs, no data leakage
+- **Local embeddings** generated with a LLaMA-based model via Ollama
+- **Semantic retrieval** over ERP documentation
+- **Local LLM inference** for answer generation
+- Designed to explore real tradeoffs in relevance, latency, and simplicity
+
+---
 
 ## Installation
 
-1. Installer Python 3.8+
-2. Installer les dépendances :
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 1. Requirements
+- Python 3.9+
+- Ollama installed locally
 
-3. Installer Ollama (optionnel) :
-   ```bash
-   # Windows
-   curl -fsSL https://ollama.ai/install.sh | sh
-   # Ou télécharger depuis ollama.ai
-   ```
-
-4. Télécharger le modèle Mistral :
-   ```bash
-   ollama pull mistral
-   ```
-
-## Utilisation
-
-1. Placer votre fichier `guide_erp.pdf` dans le répertoire racine
-2. Lancer l'application :
-   ```bash
-   python main.py
-   ```
-
-## Fonctionnalités
-
-- **RAG local** : Pas de dépendance cloud
-- **Hybride** : IA locale (Ollama) + règles déterministes
-- **TF-IDF** : Embeddings locaux avec scikit-learn
-- **Fallback** : Fonctionne même sans IA
-
-## Dépendances
-
-- `scikit-learn` : Vectorisation TF-IDF et similarité cosinus
-- `PyPDF2` : Extraction de texte depuis PDF
-- `ollama` (optionnel) : Génération locale avec Mistral
+### 2. Install dependencies
+```bash
+pip install -r requirements.txt
